@@ -1,0 +1,5 @@
+# Versions used to verify the Office and PDF workflows. Install only in the project environment.
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+pypdf==7.1.1

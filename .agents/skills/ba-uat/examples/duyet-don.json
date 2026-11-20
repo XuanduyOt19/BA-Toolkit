@@ -1,0 +1,153 @@
+{
+  "title": "Duyệt đơn theo hạn mức",
+  "revision": "QD-01 v1 · ví dụ giả lập",
+  "sources": [
+    {
+      "id": "UC-ORD-001",
+      "text": "Gửi đơn bán hàng và duyệt đơn chờ.",
+      "source": "Mô tả quy trình giả lập, mục 1."
+    },
+    {
+      "id": "TRX-001-01",
+      "text": "Người lập gửi đơn nháp.",
+      "source": "Mô tả quy trình giả lập, mục 1.1."
+    },
+    {
+      "id": "TRX-001-02",
+      "text": "Trưởng phòng xử lý hàng chờ.",
+      "source": "Mô tả quy trình giả lập, mục 1.2."
+    },
+    {
+      "id": "BR-ORD-001",
+      "text": "So tổng sau VAT bằng VND nguyên. Trên 50.000.000 đồng chuyển Chờ duyệt; bằng hoặc thấp hơn chuyển Đã tiếp nhận.",
+      "source": "Quyết định giả lập QĐ-01, mục 2."
+    },
+    {
+      "id": "AC-ORD-001-01",
+      "text": "Người lập nhìn thấy trạng thái và mã đơn sau khi gửi.",
+      "source": "Quyết định giả lập QĐ-01, mục 2.1."
+    },
+    {
+      "id": "AC-ORD-001-02",
+      "text": "Người lập dù có vai trò trưởng phòng cũng không được tự duyệt. Đơn vẫn chờ duyệt.",
+      "source": "Quyết định giả lập QĐ-01, mục 3."
+    },
+    {
+      "id": "AC-ORD-001-03",
+      "text": "Trưởng phòng khác người lập được duyệt đơn Chờ duyệt. Cả hai vai trò tra cứu được trạng thái Đã duyệt.",
+      "source": "Quyết định giả lập QĐ-01, mục 3.1."
+    }
+  ],
+  "cases": [
+    {
+      "id": "UAT-ORD-001",
+      "title": "Gửi đơn dưới hạn mức",
+      "refs": [
+        "UC-ORD-001",
+        "TRX-001-01",
+        "BR-ORD-001",
+        "AC-ORD-001-01"
+      ],
+      "role": "Nhân viên bán hàng",
+      "preconditions": "Có một đơn nháp hợp lệ do người thử lập.",
+      "data": "Tổng đơn sau VAT 49.999.999 VND.",
+      "steps": [
+        "Mở đơn nháp và ghi lại mã đơn.",
+        "Chọn Gửi đơn rồi tìm lại theo mã."
+      ],
+      "expected": "Danh sách hiển thị đúng mã đơn ở trạng thái Đã tiếp nhận.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UAT-ORD-002",
+      "title": "Gửi đơn đúng hạn mức",
+      "refs": [
+        "UC-ORD-001",
+        "TRX-001-01",
+        "BR-ORD-001",
+        "AC-ORD-001-01"
+      ],
+      "role": "Nhân viên bán hàng",
+      "preconditions": "Có một đơn nháp hợp lệ do người thử lập.",
+      "data": "Tổng đơn sau VAT 50.000.000 VND.",
+      "steps": [
+        "Mở đơn nháp và ghi lại mã đơn.",
+        "Chọn Gửi đơn rồi tìm lại theo mã."
+      ],
+      "expected": "Danh sách hiển thị đúng mã đơn ở trạng thái Đã tiếp nhận.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UAT-ORD-003",
+      "title": "Gửi đơn vượt hạn mức một đồng",
+      "refs": [
+        "UC-ORD-001",
+        "TRX-001-01",
+        "BR-ORD-001",
+        "AC-ORD-001-01"
+      ],
+      "role": "Nhân viên bán hàng",
+      "preconditions": "Có một đơn nháp hợp lệ do người thử lập.",
+      "data": "Tổng đơn sau VAT 50.000.001 VND.",
+      "steps": [
+        "Mở đơn nháp và ghi lại mã đơn.",
+        "Chọn Gửi đơn rồi tìm lại theo mã."
+      ],
+      "expected": "Danh sách hiển thị đúng mã đơn ở trạng thái Chờ duyệt.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UAT-ORD-004",
+      "title": "Người lập kiêm trưởng phòng thử tự duyệt",
+      "refs": [
+        "UC-ORD-001",
+        "TRX-001-02",
+        "AC-ORD-001-02"
+      ],
+      "role": "Người lập có thêm vai trò trưởng phòng",
+      "preconditions": "Đơn của chính người thử đang Chờ duyệt.",
+      "data": "Đơn có tổng sau VAT 50.000.001 VND.",
+      "steps": [
+        "Mở hàng chờ và tìm đơn của mình.",
+        "Kiểm tra các thao tác được phép và thử Duyệt nếu có.",
+        "Mở lại đơn từ danh sách."
+      ],
+      "expected": "Người lập không thể hoàn tất việc duyệt. Đơn vẫn ở trạng thái Chờ duyệt.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UAT-ORD-005",
+      "title": "Bàn giao đơn từ người lập sang trưởng phòng duyệt",
+      "refs": [
+        "UC-ORD-001",
+        "TRX-001-01",
+        "TRX-001-02",
+        "BR-ORD-001",
+        "AC-ORD-001-01",
+        "AC-ORD-001-03"
+      ],
+      "role": "Nhân viên bán hàng và trưởng phòng phụ trách",
+      "preconditions": "Có một đơn nháp hợp lệ. Hai tài khoản thuộc cùng phạm vi phê duyệt và do hai người khác nhau sử dụng.",
+      "data": "Đơn nháp có tổng sau VAT 51.000.000 VND.",
+      "steps": [
+        "Nhân viên ghi lại mã đơn, gửi đơn và kiểm tra trạng thái Chờ duyệt.",
+        "Trưởng phòng tìm đúng mã trong hàng chờ, xem tổng tiền và chọn Duyệt.",
+        "Cả hai người tra lại cùng mã đơn."
+      ],
+      "expected": "Trưởng phòng xử lý được đơn đã gửi. Cả hai vai trò thấy đúng mã đơn ở trạng thái Đã duyệt.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Đơn đang chờ được xử lý thế nào nếu hạn mức đổi trong ngày?",
+      "owner": "Chủ quy trình bán hàng",
+      "impact": "Cần chốt trước khi viết ca chuyển tiếp sang hạn mức mới."
+    }
+  ]
+}

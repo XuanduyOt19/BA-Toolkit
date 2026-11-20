@@ -1,0 +1,42 @@
+# Giao diện: Hộp thoại xác nhận <Tên hành động, ví dụ: Xóa / Hủy / Phê duyệt>
+
+Hộp thoại xác nhận hiển thị khi người dùng kích hoạt thao tác **<Tên Transaction>** (**TRX-<NNN>-<TT>**).
+
+## 1. Thông tin chung & Điều kiện tiên quyết
+
+- **Mã giao diện**: **SCR_<TenDoiTuong>_XacNhan<HanhDong>**
+- **Loại giao diện**: Modal / Popup (Hộp thoại xác nhận)
+- **Use Case & Transaction liên quan**: **UC-<MOD>-<NNN>** (**TRX-<NNN>-<TT>**)
+- **Điều kiện tiên quyết**:
+  - Người dùng đã đăng nhập và có quyền thực hiện thao tác.
+  - Bản ghi **ENT_<TenEntity>** đang ở trạng thái hợp lệ cho phép thực hiện thao tác.
+
+## 2. Nguyên mẫu (Prototype / Figma)
+
+| Trạng thái / variant | Link đến frame Figma có node-id hoặc ảnh thiết kế | Viewport | Phiên bản hoặc ngày chốt |
+|---|---|---|---|
+
+## 3. Thành phần trên Hộp thoại
+
+| Thành phần | Control | Field | Bắt buộc (Y/N) | Mô tả chi tiết |
+|:---|:---|:---|:---:|:---|
+| Tiêu đề hộp thoại | text | - | - | Hiển thị: **"Xác nhận <tên hành động>"** |
+| Nội dung thông báo | text | - | - | Hiển thị mã thông báo **MSG_CMN_CFM_001** (hoặc **MSG_<MOD>_CFM_<NNN>**) |
+| Lý do (nếu có) | textarea | `LyDo` | Y / N | Nhập lý do (bắt buộc khi Từ chối duyệt hoặc Hủy bản ghi đã duyệt) |
+
+## 4. Danh sách Nút bấm & Hành động (Actions)
+
+| Tên nút | Loại Control | Mã Transaction | Mô tả hành vi xử lý |
+|:---|:---|:---|:---|
+| Xác nhận / Đồng ý | Primary / Danger Button | **TRX-<NNN>-<TT>** | Gọi API thực thi thao tác trên **ENT_<TenEntity>**, hiển thị Toast kết quả |
+| Hủy / Đóng | Secondary Button / Icon `[x]` | - | Đóng hộp thoại xác nhận, không làm thay đổi dữ liệu |
+
+## 5. Kiểm tra hợp lệ & Thông báo (Validation & Messages)
+
+| Tầng kiểm tra | Điều kiện kích hoạt (Trigger) | Hình thức hiển thị | Nội dung hiển thị | Mã thông báo |
+|:---:|:---|:---|:---|:---|
+| Tầng 3 (Confirm) | Khi mở hộp thoại xác nhận | Confirm Modal | Bạn có chắc chắn muốn thực hiện thao tác trên `<Tên đối tượng>` không? | **MSG_CMN_CFM_001** |
+| Tầng 4 (Server) | Bản ghi đang được tham chiếu/sử dụng ở nơi khác | Toast Error | Không thể xóa vì dữ liệu đang được sử dụng ở chức năng khác. | **MSG_CMN_CRUD_006** |
+| Tầng 4 (Server) | Bản ghi đã bị thay đổi trạng thái bởi người khác | Toast Error | Bản ghi không tồn tại hoặc đã bị thay đổi. Vui lòng tải lại trang. | **MSG_CMN_CRUD_007** |
+| Tầng 5 (Result) | Thực hiện thao tác thành công | Toast Success | Thực hiện thao tác thành công. | **MSG_CMN_CRUD_003** |
+

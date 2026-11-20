@@ -1,0 +1,14 @@
+@startuml CRUD_Matrix
+!pragma layout smetana
+title CRUD Matrix: <Mã & Tên Epic>
+
+note as CRUD_Matrix
+| Entity / Use Case | UC-<MOD>-001 (<Tên UC 1>) | UC-<MOD>-002 (<Tên UC 2>) | UC-<MOD>-003 (<Tên UC 3>) | UC-<MOD>-004 (<Tên UC 4>) |
+|:---|:---:|:---:|:---:|:---:|
+| **ENT_<TenEntityChinh>** | R | C | R, U | D |
+| **ENT_<TenEntityChiTiet>** | R | C | R, C, U, D | D |
+| **ENT_<TenEntityLienKet>** | R | R | R | - |
+end note
+
+@enduml
+

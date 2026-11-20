@@ -1,0 +1,34 @@
+@startuml LDM
+!pragma layout smetana
+left to right direction
+title Logical Data Model: <Mã & Tên Epic>
+
+entity ENT_<TenEntityChinh> {
+    *Id: uuid <<PK>> - ID định danh bản ghi
+    *Code: string - Mã định danh nghiệp vụ
+    *Ten: string - Tên đối tượng
+    *<TenEntityLienKet>Id: uuid <<FK>> - ID đối tượng liên kết (tham chiếu **ENT_<TenEntityLienKet>**)
+    MoTa: string - Mô tả chi tiết
+    *TrangThai: enum - Trạng thái (DRAFT: Lưu nháp, PENDING: Chờ duyệt, APPROVED: Đã duyệt, REJECTED: Từ chối)
+    *IsActive: boolean - Trạng thái kích hoạt (true: Đang hoạt động, false: Ngừng hoạt động)
+    *CreatedBy: uuid <<FK>> - ID người dùng tạo bản ghi
+    *CreatedAt: datetime - Thời điểm tạo bản ghi
+    *ModifiedBy: uuid <<FK>> - ID người dùng cập nhật cuối
+    *ModifiedAt: datetime - Thời điểm cập nhật cuối
+}
+
+entity ENT_<TenEntityLienKet> {
+    *Id: uuid <<PK>> - ID định danh bản ghi
+    *Code: string - Mã nhóm/đối tượng liên kết
+    *Ten: string - Tên nhóm/đối tượng liên kết
+    *IsActive: boolean - Trạng thái kích hoạt (true: Đang hoạt động, false: Ngừng hoạt động)
+    *CreatedBy: uuid <<FK>> - ID người dùng tạo bản ghi
+    *CreatedAt: datetime - Thời điểm tạo bản ghi
+    *ModifiedBy: uuid <<FK>> - ID người dùng cập nhật cuối
+    *ModifiedAt: datetime - Thời điểm cập nhật cuối
+}
+
+ENT_<TenEntityLienKet> ||--o{ ENT_<TenEntityChinh> : "có nhiều"
+
+@enduml
+

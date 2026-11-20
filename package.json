@@ -1,0 +1,9 @@
+{
+  "name": "ba-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Công cụ quay hướng dẫn sử dụng web trong bộ skill BA",
+  "dependencies": {
+    "playwright": "1.65.0"
+  }
+}

@@ -1,0 +1,31 @@
+# Danh Sách Thông Báo Nghiệp Vụ - <Mã & Tên Epic>
+
+## 1. Thông báo dùng chung được sử dụng trong Epic (Common Messages)
+
+| Mã thông báo | Loại | Hình thức hiển thị | Nội dung thông báo | Điều kiện hiển thị (Trigger) | Tham chiếu sử dụng |
+|:---|:---|:---|:---|:---|:---|
+| **MSG_CMN_AUTH_002** | Error | Empty / 403 State | Bạn không có quyền truy cập màn hình hoặc chức năng này. | Khi truy cập màn hình không có quyền (Tầng 1) | Toàn bộ **SCR_*** |
+| **MSG_CMN_AUTH_003** | Error | Toast Error | Bạn không có quyền thực hiện thao tác này. | Khi bấm nút thực hiện Transaction không có quyền (Tầng 1) | Toàn bộ **SCR_*** |
+| **MSG_CMN_VAL_001** | Error | Inline Error | Trường {0} không được để trống. | Khi bỏ trống trường bắt buộc nhập (Tầng 2) | **SCR_<TenScreen>** |
+| **MSG_CMN_VAL_002** | Error | Inline Error | Trường {0} không được vượt quá {1} ký tự. | Khi nhập vượt quá Max length (Tầng 2) | **SCR_<TenScreen>** |
+| **MSG_CMN_VAL_005** | Error | Inline Error | Giá trị trường {0} đã tồn tại trên hệ thống. Vui lòng kiểm tra lại. | Khi trùng mã định danh trong DB (Tầng 4) | **SCR_<TenScreen>** |
+| **MSG_CMN_CFM_001** | Confirm | Confirm Modal | Bạn có chắc chắn muốn xóa {0} này không? Thao tác này không thể hoàn tác. | Khi bấm nút Xóa bản ghi (Tầng 3) | **SCR_<TenScreen>_XacNhanXoa** |
+| **MSG_CMN_CFM_002** | Confirm | Confirm Modal | Dữ liệu đang nhập chưa được lưu. Bạn có chắc chắn muốn đóng/rời khỏi màn hình không? | Khi bấm Đóng/Hủy lúc form đã thay đổi dữ liệu (Tầng 3) | **SCR_<TenScreen>** |
+| **MSG_CMN_CRUD_001** | Success | Toast Success | Thêm mới {0} thành công. | Sau khi lưu mới bản ghi thành công (Tầng 5) | **SCR_<TenScreen>** |
+| **MSG_CMN_CRUD_002** | Success | Toast Success | Cập nhật thông tin {0} thành công. | Sau khi cập nhật bản ghi thành công (Tầng 5) | **SCR_<TenScreen>** |
+| **MSG_CMN_CRUD_003** | Success | Toast Success | Xóa {0} thành công. | Sau khi xóa bản ghi thành công (Tầng 5) | **SCR_<TenScreen>_XacNhanXoa** |
+| **MSG_CMN_CRUD_004** | Info | Empty State | Chưa có dữ liệu {0} trên hệ thống. | Khi danh sách chưa có bản ghi nào | **SCR_<TenScreen>_DanhSach** |
+| **MSG_CMN_CRUD_005** | Info | Empty State | Không tìm thấy dữ liệu phù hợp với điều kiện tìm kiếm/lọc. | Khi tìm kiếm/lọc không có kết quả khớp | **SCR_<TenScreen>_DanhSach** |
+| **MSG_CMN_CRUD_006** | Error | Toast Error | Không thể xóa {0} vì dữ liệu đang được sử dụng ở chức năng khác. | Khi xóa bản ghi đang có khóa ngoại tham chiếu (Tầng 4) | **SCR_<TenScreen>_XacNhanXoa** |
+| **MSG_CMN_SYS_001** | Error | Toast Error | Đã có lỗi hệ thống xảy ra. Vui lòng thử lại sau hoặc liên hệ quản trị viên. | Khi gặp lỗi hệ thống / Exception (Tầng 5) | Toàn bộ **SCR_*** |
+
+## 2. Thông báo nghiệp vụ đặc thù của Epic (Domain Messages - `MSG_<MOD>_*`)
+
+| Mã thông báo | Loại | Hình thức hiển thị | Nội dung thông báo | Điều kiện hiển thị (Trigger) | Tham chiếu sử dụng |
+|:---|:---|:---|:---|:---|:---|
+| **MSG_<MOD>_SUC_001** | Success | Toast Success | <Nội dung thông báo thành công đặc thù> | Sau khi hoàn tất **TRX-<NNN>-<TT>** (Tầng 5) | **SCR_<TenScreen>** |
+| **MSG_<MOD>_ERR_001** | Error | Inline / Toast Error | <Nội dung lỗi vi phạm quy tắc nghiệp vụ> | Khi vi phạm **BR-<MOD>-001** tại **TRX-<NNN>-<TT>** (Tầng 4) | **SCR_<TenScreen>** |
+| **MSG_<MOD>_WRN_001** | Warning | Alert Banner | <Nội dung cảnh báo nghiệp vụ> | Khi bản ghi ở trạng thái đặc biệt hoặc chạm ngưỡng cảnh báo | **SCR_<TenScreen>** |
+| **MSG_<MOD>_CFM_001** | Confirm | Confirm Modal | <Nội dung câu hỏi xác nhận nghiệp vụ đặc thù> | Khi kích hoạt **TRX-<NNN>-<TT>** thỏa điều kiện cần xác nhận (Tầng 3) | **SCR_<TenScreen>** |
+| **MSG_<MOD>_INF_001** | Info | Alert Banner / Tooltip | <Nội dung thông tin hướng dẫn nghiệp vụ> | Khi hiển thị màn hình hoặc điều kiện hướng dẫn | **SCR_<TenScreen>** |
+

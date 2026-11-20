@@ -1,0 +1,93 @@
+{
+  "title": "SRS · Duyệt đơn theo hạn mức",
+  "revision": "QD-01 v1 · ví dụ giả lập",
+  "scope": "Gửi đơn nháp, duyệt đơn vượt hạn mức và tra cứu kết quả.",
+  "out_of_scope": "Hạch toán và thu tiền sau khi đơn được tiếp nhận.",
+  "actors": [
+    {
+      "name": "Nhân viên bán hàng",
+      "role": "Lập, gửi đơn và xem trạng thái."
+    },
+    {
+      "name": "Trưởng phòng",
+      "role": "Duyệt đơn chờ do người khác lập."
+    }
+  ],
+  "references": [
+    {
+      "id": "UC-ORD-001",
+      "text": "Gửi đơn bán hàng và duyệt đơn chờ.",
+      "source": "Mô tả quy trình giả lập, mục 1."
+    },
+    {
+      "id": "TRX-001-01",
+      "text": "Người lập gửi đơn nháp.",
+      "source": "Mô tả quy trình giả lập, mục 1.1."
+    },
+    {
+      "id": "TRX-001-02",
+      "text": "Trưởng phòng xử lý hàng chờ.",
+      "source": "Mô tả quy trình giả lập, mục 1.2."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-ORD-001",
+      "kind": "Yêu cầu chức năng",
+      "text": "Khi người lập gửi đơn nháp hợp lệ, hệ thống phân loại đơn theo tổng tiền và hiển thị trạng thái xử lý.",
+      "source": "Quyết định giả lập QĐ-01, mục 2 và 2.1.",
+      "links": [
+        "UC-ORD-001",
+        "TRX-001-01",
+        "BR-ORD-001",
+        "AC-ORD-001-01"
+      ]
+    },
+    {
+      "id": "BR-ORD-001",
+      "text": "So tổng sau VAT bằng VND nguyên. Trên 50.000.000 đồng chuyển Chờ duyệt; bằng hoặc thấp hơn chuyển Đã tiếp nhận.",
+      "source": "Quyết định giả lập QĐ-01, mục 2.",
+      "kind": "Quy tắc nghiệp vụ",
+      "links": [
+        "UC-ORD-001",
+        "TRX-001-01"
+      ]
+    },
+    {
+      "id": "AC-ORD-001-01",
+      "text": "Người lập nhìn thấy trạng thái và mã đơn sau khi gửi.",
+      "source": "Quyết định giả lập QĐ-01, mục 2.1.",
+      "kind": "Tiêu chí chấp nhận",
+      "links": [
+        "UC-ORD-001",
+        "TRX-001-01"
+      ]
+    },
+    {
+      "id": "AC-ORD-001-02",
+      "text": "Người lập dù có vai trò trưởng phòng cũng không được tự duyệt. Đơn vẫn chờ duyệt.",
+      "source": "Quyết định giả lập QĐ-01, mục 3.",
+      "kind": "Tiêu chí chấp nhận",
+      "links": [
+        "UC-ORD-001",
+        "TRX-001-02"
+      ]
+    },
+    {
+      "id": "AC-ORD-001-03",
+      "text": "Trưởng phòng khác người lập được duyệt đơn Chờ duyệt. Cả hai vai trò tra cứu được trạng thái Đã duyệt.",
+      "source": "Quyết định giả lập QĐ-01, mục 3.1.",
+      "kind": "Tiêu chí chấp nhận",
+      "links": [
+        "UC-ORD-001",
+        "TRX-001-02"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Sau bao lâu một đơn chờ duyệt cần nhắc lại?",
+      "owner": "Trưởng bộ phận kinh doanh"
+    }
+  ]
+}

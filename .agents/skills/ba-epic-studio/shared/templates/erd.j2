@@ -1,0 +1,27 @@
+@startuml ERD
+!pragma layout smetana
+left to right direction
+title Entity Relationship Diagram: <Mã & Tên Epic>
+
+entity "ENT_<TenEntityCha>" as ENT_Parent {
+  *Id: uuid <<PK>> - ID định danh
+  *Code: string - Mã nghiệp vụ
+}
+
+entity "ENT_<TenEntityChinh>" as ENT_Main {
+  *Id: uuid <<PK>> - ID định danh
+  *Code: string - Mã nghiệp vụ
+  *<TenEntityCha>Id: uuid <<FK>> - ID tham chiếu ENT_<TenEntityCha>
+  *TrangThai: enum - Trạng thái bản ghi
+}
+
+entity "ENT_<TenEntityChiTiet>" as ENT_Detail {
+  *Id: uuid <<PK>> - ID định danh
+  *<TenEntityChinh>Id: uuid <<FK>> - ID tham chiếu ENT_<TenEntityChinh>
+}
+
+ENT_Parent ||--o{ ENT_Main : "1 - n"
+ENT_Main ||--|{ ENT_Detail : "1 - n (Master-Detail)"
+
+@enduml
+

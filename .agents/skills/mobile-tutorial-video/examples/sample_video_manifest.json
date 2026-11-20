@@ -1,0 +1,50 @@
+{
+  "video_path": "screen_record.mov",
+  "output_video": "HD_HuongDan_DuyetDon.mp4",
+  "work_dir": "temp_video_DuyetDon",
+  "intro": {
+    "enabled": true,
+    "duration": 10.0,
+    "title_top": "HƯỚNG DẪN SỬ DỤNG",
+    "title_main": "QUẢN LÝ ĐƠN HÀNG",
+    "subtitle": "Gửi đơn bán hàng và đọc đúng trạng thái sau khi gửi.",
+    "footer_note": "Nhóm đào tạo nội bộ",
+    "voice_text": "Chào mừng quý vị đến với video Hướng dẫn sử dụng Quản lý đơn hàng."
+  },
+  "tts": {
+    "voice": "vi-VN-HoaiMyNeural",
+    "gap_sec": 0.25,
+    "max_speedup_pct": 30
+  },
+  "parts": [
+    {
+      "part": 1,
+      "title": "Gửi đơn vượt hạn mức",
+      "breadcrumb": "Đơn bán hàng › Đơn nháp",
+      "start": "00:00",
+      "end": "00:24",
+      "subs": [
+        {
+          "start": "00:00",
+          "end": "00:06",
+          "text": "Mở đơn nháp DH-001."
+        },
+        {
+          "start": "00:06",
+          "end": "00:12",
+          "text": "Nhập năm mươi triệu lẻ một đồng vào ô tổng sau thuế."
+        },
+        {
+          "start": "00:12",
+          "end": "00:18",
+          "text": "Chọn Gửi đơn. Vì tổng tiền vượt hạn mức nên đơn chuyển sang Chờ duyệt."
+        },
+        {
+          "start": "00:18",
+          "end": "00:24",
+          "text": "Đối chiếu mã đơn và trạng thái trước khi rời màn hình."
+        }
+      ]
+    }
+  ]
+}

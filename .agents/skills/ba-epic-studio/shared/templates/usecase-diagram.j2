@@ -1,0 +1,26 @@
+@startuml UseCase_Diagram
+!pragma layout smetana
+left to right direction
+title Use Case Diagram: <Mã & Tên Epic>
+
+actor "<Tác nhân 1>" as Actor1
+actor "<Tác nhân 2>" as Actor2
+
+package "<Tên Epic / Phân hệ>" {
+  usecase "<UC-001: Tên Use Case 1>" as UC001
+  usecase "<UC-002: Tên Use Case 2>" as UC002
+  usecase "<UC-003: Tên Use Case 3>" as UC003
+  usecase "<UC-004: Tên Use Case 4>" as UC004
+}
+
+Actor1 --> UC001
+Actor1 --> UC002
+Actor2 --> UC001
+Actor2 --> UC003
+
+UC002 ..> UC001 : <<extend>>
+UC003 ..> UC001 : <<include>>
+UC004 ..> UC003 : <<extend>>
+
+@enduml
+

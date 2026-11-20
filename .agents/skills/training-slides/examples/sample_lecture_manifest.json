@@ -1,0 +1,102 @@
+{
+  "course_name": "Đào tạo sử dụng: Quản lý đơn hàng",
+  "output_pptx": "Bai_Giang_DuyetDon.pptx",
+  "cover": {
+    "badge": "CHƯƠNG TRÌNH ĐÀO TẠO NGHIỆP VỤ",
+    "title": "QUẢN LÝ ĐƠN HÀNG",
+    "subtitle": "Gửi đơn bán hàng và đọc đúng trạng thái sau khi gửi.",
+    "speaker": "Ban Giảng huấn Chuyên môn",
+    "organization": "Nhóm đào tạo nội bộ",
+    "time_venue": "Bản minh họa 1.0"
+  },
+  "roadmap": {
+    "title": "Lộ trình đào tạo & Phân phối chương trình",
+    "subtitle": "Gồm 1 chuyên đề theo danh sách Use Case",
+    "modules": [
+      {
+        "index": 1,
+        "title": "Gửi đơn vượt hạn mức",
+        "desc": "Gửi đơn có tổng sau VAT trên 50.000.000 đồng để chuyển sang Chờ duyệt."
+      }
+    ]
+  },
+  "modules": [
+    {
+      "index": 1,
+      "title": "Gửi đơn vượt hạn mức",
+      "desc": "Gửi đơn có tổng sau VAT trên 50.000.000 đồng để chuyển sang Chờ duyệt.",
+      "show_divider": true,
+      "lessons": [
+        {
+          "title": "Gửi đơn vượt hạn mức",
+          "breadcrumb": "Đơn bán hàng › Đơn nháp",
+          "key_points": [
+            [
+              "Chọn Mở đơn nháp",
+              "Ứng dụng mở đơn DH-001 và đưa con trỏ vào ô tổng tiền."
+            ],
+            [
+              "Nhập 50.000.001 đồng",
+              "Ô Tổng sau VAT nhận giá trị 50000001."
+            ],
+            [
+              "Chọn Gửi đơn",
+              "Màn hình hiển thị DH-001 ở trạng thái Chờ duyệt."
+            ],
+            [
+              "Đọc mã và trạng thái",
+              "Dòng kết quả hiển thị DH-001 · Chờ duyệt."
+            ]
+          ],
+          "image_path": "",
+          "takeaway": "Đơn đúng 50.000.000 đồng chuyển sang Đã tiếp nhận."
+        }
+      ],
+      "practice": {
+        "title": "Tình huống · Gửi đơn đúng hạn mức",
+        "scenario": "Nhân viên lập đơn có tổng sau VAT đúng 50.000.000 đồng.",
+        "requirements": [
+          "Gửi đơn và giải thích kết quả."
+        ],
+        "solution_steps": [
+          "Mở đơn nháp và nhập 50000000.",
+          "Chọn Gửi đơn rồi đối chiếu mã đơn và trạng thái."
+        ],
+        "evaluation_criteria": "Màn hình hiển thị DH-001 · Đã tiếp nhận."
+      }
+    }
+  ],
+  "summary": {
+    "title": "Tổng kết khóa học & Hỏi đáp (Q&A)",
+    "summary_points": [
+      "Nắm vững quy trình thao tác 1 phân hệ trọng tâm của Quản lý đơn hàng.",
+      "Thực hiện đúng luồng nghiệp vụ theo từng tác nhân sử dụng."
+    ],
+    "contacts": [
+      "Thảo luận với người phụ trách quy trình bán hàng."
+    ]
+  },
+  "outcomes": {
+    "title": "Mục tiêu buổi thực hành",
+    "subtitle": "Dùng đơn DH-001 trên màn hình minh họa",
+    "target_audience": "Nhân viên bán hàng",
+    "outcomes": [
+      {
+        "level": "THỰC HÀNH",
+        "title": "Gửi đơn nháp",
+        "points": [
+          "Nhập tổng tiền sau VAT.",
+          "Đọc lại mã và trạng thái đơn."
+        ]
+      },
+      {
+        "level": "GIẢI THÍCH",
+        "title": "Phân biệt hai kết quả",
+        "points": [
+          "Xác định trạng thái cho đơn bằng hạn mức.",
+          "Giải thích khi nào cần trưởng phòng duyệt."
+        ]
+      }
+    ]
+  }
+}

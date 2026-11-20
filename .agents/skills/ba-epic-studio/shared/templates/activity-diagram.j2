@@ -1,0 +1,28 @@
+@startuml AD_<TenUseCase>
+!pragma layout smetana
+title <Mã UC> · <Tên giao dịch>
+
+start
+:Tác nhân kích hoạt **TRX-<NNN>-<TT>**;
+if (Đủ quyền và dữ liệu hợp lệ?) then (Có)
+  if (Giao dịch cần xác nhận?) then (Có)
+    :Hiển thị hộp thoại xác nhận;
+    if (Người dùng chọn Hủy?) then (Hủy)
+      :Đóng hộp thoại, giữ nguyên dữ liệu;
+      detach
+    else (Xác nhận)
+      :Tiếp nhận xác nhận;
+    endif
+  endif
+  :Kiểm tra quy tắc nghiệp vụ;
+  if (Đủ điều kiện thực hiện?) then (Có)
+    :Thực hiện giao dịch và trả kết quả;
+  else (Vi phạm)
+    :Trả lý do từ chối;
+  endif
+else (Không)
+  :Trả lý do hoặc chỉ ra trường cần sửa;
+endif
+stop
+@enduml
+

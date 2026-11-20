@@ -1,0 +1,5 @@
+-r requirements.txt
+# Tạo ảnh minh họa, tổng hợp giọng đọc và dựng video.
+Pillow==13.0.0
+edge-tts==7.3.1
+imageio-ffmpeg==0.8.1

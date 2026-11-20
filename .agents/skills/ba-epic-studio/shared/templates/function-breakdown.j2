@@ -1,0 +1,30 @@
+---
+markmap:
+  maxWidth: 320
+---
+
+# <Mã & Tên Epic, ví dụ: EP-ORD-001 - Quản lý đơn hàng bán>
+
+## 1. Phân rã chức năng theo Tác nhân (Actors)
+
+### <Tên Tác nhân 1, ví dụ: Nhân viên bán hàng>
+- <Tên chức năng / Transaction 1, ví dụ: Tra cứu và xem danh sách đơn hàng>
+- <Tên chức năng / Transaction 2, ví dụ: Tạo mới và lưu nháp đơn hàng>
+- <Tên chức năng / Transaction 3, ví dụ: Gửi phê duyệt đơn hàng>
+- <Tên chức năng / Transaction 4, ví dụ: Chỉnh sửa hoặc xóa đơn hàng nháp>
+
+### <Tên Tác nhân 2, ví dụ: Quản lý bán hàng>
+- <Tên chức năng / Transaction 1, ví dụ: Xem chi tiết đơn hàng chờ duyệt>
+- <Tên chức năng / Transaction 2, ví dụ: Phê duyệt đơn hàng>
+- <Tên chức năng / Transaction 3, ví dụ: Từ chối đơn hàng kèm lý do>
+
+---
+
+## 2. Bảng Ma trận Mapping Use Case & Transaction (Master Blueprint)
+
+| Mã Use Case | Tên Use Case | Mã Transaction | Tên Transaction | Tác nhân | Màn hình hoặc kênh xử lý | Thực thể chính (`ENT_*`) |
+|:---|:---|:---|:---|:---|:---|:---|
+| **UC-<MOD>-001** | <Tên UC 1> | **TRX-001-01** | <Tên Transaction 1> | <Tác nhân> | **SCR_<TenManHinh1>** | **ENT_<TenEntity1>** |
+| **UC-<MOD>-001** | <Tên UC 1> | **TRX-001-02** | <Tên Transaction 2> | <Tác nhân> | **SCR_<TenManHinh1>** | **ENT_<TenEntity1>** |
+| **UC-<MOD>-002** | <Tên UC 2> | **TRX-002-01** | <Tên Transaction 1> | <Tác nhân> | **SCR_<TenManHinh2>** | **ENT_<TenEntity1>**, **ENT_<TenEntity2>** |
+

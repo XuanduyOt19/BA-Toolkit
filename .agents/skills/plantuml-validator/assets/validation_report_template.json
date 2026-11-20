@@ -1,0 +1,27 @@
+{
+  "validation_report": {
+    "timestamp": "{{TIMESTAMP}}",
+    "summary": {
+      "files_validated": 0,
+      "files_valid": 0,
+      "files_invalid": 0,
+      "total_errors": 0,
+      "total_warnings": 0
+    },
+    "files": [
+      {
+        "path": "",
+        "type": "",
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "statistics": {
+          "lines": 0,
+          "entities": 0,
+          "relationships": 0
+        }
+      }
+    ],
+    "recommendations": []
+  }
+}
