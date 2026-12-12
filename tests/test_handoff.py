@@ -11,10 +11,10 @@ from openpyxl import Workbook
 from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAINING = ROOT / ".agents/skills"
-PLANNER = TRAINING / "usecase-planner"
-SRS = ROOT / ".agents/skills/gen-srs"
-UAT = ROOT / ".agents/skills/ba-uat"
+TRAINING = ROOT / "04. Training & User Guides"
+PLANNER = ROOT / "01. Requirements & Analysis/usecase-planner"
+SRS = ROOT / "01. Requirements & Analysis/gen-srs"
+UAT = ROOT / "02. Validation & UAT/ba-uat"
 
 
 def read(path):
@@ -60,7 +60,7 @@ class HandoffTests(unittest.TestCase):
     def test_srs_self_link_and_coverage_in_either_direction(self):
         with TemporaryDirectory() as tmp:
             source, target = (Path(tmp) / f for f in ("srs.json", "doc.md"))
-            spec = read(SRS / "examples/duyet-don.json")
+            spec = read(SRS / "examples/order-approval.json")
             fr = spec["requirements"][0]
             ac = next(i for i in spec["requirements"] if i["id"].startswith("AC-"))
             spec["requirements"] = [fr, ac]
@@ -97,10 +97,10 @@ class HandoffTests(unittest.TestCase):
             self.assertEqual(groups, [titles[:3], titles[3:6], titles[6:]])
 
     def test_srs_outputs_and_uat_references(self):
-        source = SRS / "examples/duyet-don.json"
+        source = SRS / "examples/order-approval.json"
         spec = read(source)
         ids = {item["id"] for item in spec["requirements"] + spec["references"]}
-        for case in read(UAT / "examples/duyet-don.json")["cases"]:
+        for case in read(UAT / "examples/order-approval.json")["cases"]:
             self.assertTrue(set(case["refs"]) <= ids)
             self.assertEqual(case["status"], "NOT_RUN")
         with TemporaryDirectory() as tmp:
@@ -113,7 +113,7 @@ class HandoffTests(unittest.TestCase):
                     self.assertIn(token, text)
 
     def test_invalid_srs_trace_preserves_existing_file(self):
-        spec = read(SRS / "examples/duyet-don.json")
+        spec = read(SRS / "examples/order-approval.json")
         spec["requirements"][0]["links"].append("AC-UNKNOWN")
         with TemporaryDirectory() as tmp:
             source, target = (Path(tmp) / name for name in ("bad.json", "srs.md"))

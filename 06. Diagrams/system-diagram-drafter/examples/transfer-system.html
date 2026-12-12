@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>UC-TRF-01 · Kiểm tra số dư chuyển tiền nội bộ</title>
+<style>
+  body { margin:0; background:#e6edf2; }
+  main { margin:0 auto; width:1200px; background:white; }
+  svg { display:block; font:16px Arial,sans-serif; fill:#142f46; }
+  .label { font-weight:700; font-size:14px; letter-spacing:1.8px; fill:#096e69; }
+  .block { font-size:21px; font-weight:700; }
+  .muted { fill:#4b6579; }
+  .component { fill:white; stroke:#96b4c3; stroke-width:1.5; }
+  .flow { fill:none; stroke:#375970; stroke-width:2; marker-end:url(#arrow); }
+  .event { fill:none; stroke:#096e69; stroke-width:2; marker-end:url(#open); }
+</style>
+</head>
+<body>
+<main data-diagram>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 626" role="img" aria-labelledby="title desc">
+  <title id="title">Kiểm tra số dư khi chuyển tiền nội bộ</title>
+  <desc id="desc">Khách hàng gửi yêu cầu đến Cổng chuyển tiền. Cổng hỏi Dịch vụ tài khoản, chỉ phát sự kiện khi đủ số dư và trả kết quả cho khách hàng.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#375970"/></marker>
+    <marker id="open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L10 6L1 11" stroke="#096e69" stroke-width="1.6" fill="none"/></marker>
+  </defs>
+  <text x="48" y="48" class="label">UC-TRF-01  /  NGÂN HÀNG GIẢ LẬP</text>
+  <text x="48" y="99" font-size="36" font-weight="700">Kiểm tra số dư khi chuyển tiền nội bộ</text>
+  <rect x="350" y="142" width="802" height="382" rx="18" fill="#f4f8fc" stroke="#9db5c5" stroke-dasharray="6 5"/>
+  <text x="378" y="180" class="label">HỆ THỐNG NGÂN HÀNG</text>
+  <g text-anchor="middle">
+    <rect x="48" y="282" width="172" height="104" rx="12" class="component"/>
+    <circle cx="134" cy="313" r="9" fill="none" stroke="#375970" stroke-width="2.2"/>
+    <path d="M115 340 Q115 327 134 327 Q153 327 153 340" fill="none" stroke="#375970" stroke-width="2.2"/>
+    <text x="134" y="368" class="block">Khách hàng</text>
+
+    <rect x="384" y="259" width="240" height="150" rx="14" fill="#ddf3f0" stroke="#096e69" stroke-width="2"/>
+    <text x="504" y="302" class="block">Cổng chuyển tiền</text>
+    <text x="504" y="341">So sánh số dư khả dụng</text>
+    <text x="504" y="366">và lưu trạng thái yêu cầu</text>
+
+    <rect x="876" y="194" width="248" height="108" rx="12" class="component"/>
+    <text x="1000" y="239" class="block">Dịch vụ tài khoản</text>
+    <text x="1000" y="269" class="muted">Tra cứu tài khoản nguồn</text>
+    <rect x="876" y="380" width="248" height="108" rx="12" class="component"/>
+    <text x="1000" y="425" class="block">Hàng đợi xử lý</text>
+    <text x="1000" y="455" class="muted">Nhận yêu cầu đã tiếp nhận</text>
+
+    <path class="flow" d="M220 308H383"/>
+    <text x="301" y="296">Gửi yêu cầu</text>
+    <path class="flow" stroke-dasharray="6 4" d="M384 363H221"/>
+    <text x="301" y="389">Trả kết quả</text>
+    <path class="flow" d="M560 259V218H875"/>
+    <text x="728" y="206">Hỏi số dư khả dụng</text>
+    <path class="flow" stroke-dasharray="6 4" d="M876 279H625"/>
+    <text x="750" y="267">Trả số dư</text>
+    <path class="event" d="M560 409V434H874"/>
+    <text x="738" y="421" fill="#096e69">Phát sự kiện nếu đủ tiền</text>
+    <text x="738" y="459" class="muted">Cổng không chờ xử lý xong</text>
+  </g>
+  <path d="M48 561H1152" stroke="#c9d8e1"/>
+  <text x="48" y="596" class="muted">Phạm vi kết thúc khi khách hàng nhận kết quả kiểm tra. Việc ghi nợ và ghi có diễn ra ngoài phạm vi này.</text>
+</svg>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+@startuml
+' UC-TRF-01 · transfer.md, BR-01 và BR-02
+title UC-TRF-01 · Kiểm tra số dư chuyển tiền nội bộ
+hide footbox
+actor "Khách hàng" as KH
+participant "Cổng chuyển tiền" as CT
+participant "Dịch vụ tài khoản" as TK
+participant "Hàng đợi xử lý" as HD
+
+KH -> CT : gửiYêuCầu(nguồn, đích, sốTiền)
+activate CT
+CT -> TK : lấySốDưKhảDụng(nguồn)
+activate TK
+TK -->> CT : lấySốDưKhảDụng() : sốDư
+deactivate TK
+alt số dư khả dụng ≥ số tiền
+  CT -> CT : lưuYêuCầu(Đã tiếp nhận)
+  CT ->> HD : yêuCầuĐãTiếpNhận(mã)
+else số dư khả dụng < số tiền
+  CT -> CT : lưuYêuCầu(Từ chối)
+  CT -> CT : đặtLýDo(Không đủ số dư)
+end
+CT -->> KH : gửiYêuCầu() : kết quả và lý do nếu có
+deactivate CT
+@enduml

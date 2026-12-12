@@ -1,0 +1,23 @@
+@startuml
+' UC-TRF-01 · transfer.md, BR-01 và BR-02
+title UC-TRF-01 · Kiểm tra số dư chuyển tiền nội bộ
+|Khách hàng|
+start
+:Gửi yêu cầu chuyển tiền;
+|Cổng chuyển tiền|
+:Yêu cầu số dư tài khoản nguồn;
+|Dịch vụ tài khoản|
+:Trả số dư khả dụng;
+|Cổng chuyển tiền|
+if (Số dư khả dụng?) then ([≥ số tiền])
+  :Lưu “Đã tiếp nhận”;
+  :Phát sự kiện vào hàng đợi;
+else ([< số tiền])
+  :Lưu “Từ chối”;
+  :Đặt lý do “Không đủ số dư”;
+endif
+:Trả kết quả và lý do nếu có;
+|Khách hàng|
+:Nhận kết quả kiểm tra;
+stop
+@enduml

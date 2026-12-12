@@ -12,8 +12,8 @@ from openpyxl import load_workbook
 from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / ".agents/skills/ba-uat/scripts/uat.py"
-SAMPLE = ROOT / ".agents/skills/ba-uat/examples/duyet-don.json"
+CLI = ROOT / "02. Validation & UAT/ba-uat/scripts/uat.py"
+SAMPLE = ROOT / "02. Validation & UAT/ba-uat/examples/order-approval.json"
 
 
 class UATHandoffTests(unittest.TestCase):
@@ -129,7 +129,7 @@ class UATHandoffTests(unittest.TestCase):
         values = self.folder / "chart.json"
         values.write_text('{"categories":["Dot 1","Dot 2"],"series":[{"name":"So don","values":[8,13]}]}', encoding="utf-8")
         run = subprocess.run(
-            [sys.executable, "-B", str(ROOT / ".agents/skills/pptx/scripts/chart.py"), "update", str(base),
+            [sys.executable, "-B", str(ROOT / "03. Documentation/pptx/scripts/chart.py"), "update", str(base),
              "--slide", "1", "--shape-id", str(shape.shape_id), "--data", str(values), "--output", str(out)],
             capture_output=True, text=True, encoding="utf-8",
         )

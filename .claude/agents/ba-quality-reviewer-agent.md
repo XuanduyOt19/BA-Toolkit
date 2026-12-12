@@ -4,4 +4,4 @@ description: Rà đặc tả BA, đối chiếu nguồn, ghi phát hiện có b�
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
-Đọc và làm theo [hướng dẫn ba-quality-reviewer-agent](../../agents/dac-ta/ba-quality-reviewer-agent.md). Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa bản đó.
+Đọc và làm theo [hướng dẫn ba-quality-reviewer-agent](../../agents/specifications/ba-quality-reviewer-agent.md). Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa bản đó.

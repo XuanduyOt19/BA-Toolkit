@@ -1,0 +1,29 @@
+@startuml
+' UC-TRF-01 · transfer.sql và transfer.md
+title UC-TRF-01 · Dữ liệu chuyển tiền nội bộ
+left to right direction
+hide methods
+hide circle
+class customers {
+  id
+  full_name
+}
+class accounts {
+  id
+  customer_id
+  available_balance
+}
+class transfer_requests {
+  id
+  source_account_id
+  target_account_id
+  amount
+  status
+}
+' accounts.customer_id -> customers.id
+customers "1" -- "0..*" accounts : sở hữu
+' transfer_requests.source_account_id -> accounts.id
+accounts "1" -- "0..*" transfer_requests : tài khoản nguồn
+' transfer_requests.target_account_id -> accounts.id
+accounts "1" -- "0..*" transfer_requests : tài khoản đích
+@enduml

@@ -1,0 +1,70 @@
+{
+  "app_name": "Quản lý đơn hàng",
+  "slug": "DuyetDon",
+  "organization": "Nhóm đào tạo nội bộ",
+  "audience": "Nhân viên bán hàng",
+  "goal": "Gửi đơn bán hàng và đọc đúng trạng thái sau khi gửi.",
+  "release": "Bản minh họa 1.0",
+  "base_url": "http://127.0.0.1:8765/order.html",
+  "scenarios": [
+    {
+      "index": 1,
+      "title": "Gửi đơn vượt hạn mức",
+      "uc_refs": [
+        "UC-ORD-001"
+      ],
+      "requirement_refs": [
+        "TRX-001-01",
+        "BR-ORD-001",
+        "AC-ORD-001-01"
+      ],
+      "actor": "Nhân viên bán hàng",
+      "breadcrumb": "Đơn bán hàng › Đơn nháp",
+      "goal": "Gửi đơn có tổng sau VAT trên 50.000.000 đồng để chuyển sang Chờ duyệt.",
+      "steps": [
+        {
+          "action": "Chọn Mở đơn nháp",
+          "system_response": "Ứng dụng mở đơn DH-001 và đưa con trỏ vào ô tổng tiền.",
+          "narration": "Mở đơn nháp DH-001.",
+          "playwright_action": {
+            "type": "click",
+            "selector": "#open"
+          },
+          "est_duration_sec": 6
+        },
+        {
+          "action": "Nhập 50.000.001 đồng",
+          "system_response": "Ô Tổng sau VAT nhận giá trị 50000001.",
+          "narration": "Nhập năm mươi triệu lẻ một đồng vào ô tổng sau thuế.",
+          "playwright_action": {
+            "type": "fill",
+            "selector": "#total",
+            "value": "50000001"
+          },
+          "est_duration_sec": 6
+        },
+        {
+          "action": "Chọn Gửi đơn",
+          "system_response": "Màn hình hiển thị DH-001 ở trạng thái Chờ duyệt.",
+          "narration": "Chọn Gửi đơn. Vì tổng tiền vượt hạn mức nên đơn chuyển sang Chờ duyệt.",
+          "playwright_action": {
+            "type": "click",
+            "selector": "#send"
+          },
+          "est_duration_sec": 6
+        },
+        {
+          "action": "Đọc mã và trạng thái",
+          "system_response": "Dòng kết quả hiển thị DH-001 · Chờ duyệt.",
+          "narration": "Đối chiếu mã đơn và trạng thái trước khi rời màn hình.",
+          "playwright_action": {
+            "type": "hover",
+            "selector": "#result"
+          },
+          "est_duration_sec": 6
+        }
+      ],
+      "tip": "Đơn đúng 50.000.000 đồng chuyển sang Đã tiếp nhận."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, TextStringObject
 
-PACKET = Path(__file__).resolve().parents[1] / ".agents/skills/pdf/scripts/packet.py"
+PACKET = Path(__file__).resolve().parents[1] / "03. Documentation/pdf/scripts/packet.py"
 
 
 class PDFPacketTests(unittest.TestCase):

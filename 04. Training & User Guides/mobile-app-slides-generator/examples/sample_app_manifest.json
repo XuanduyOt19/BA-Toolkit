@@ -1,0 +1,92 @@
+{
+  "output_pptx": "HDSD_DuyetDon.pptx",
+  "emblem_path": "",
+  "org_name": "Nhóm đào tạo nội bộ",
+  "shots_dir": "real_shots",
+  "cover": {
+    "style": "white",
+    "department": "Nhóm đào tạo nội bộ",
+    "doc_type": "TÀI LIỆU ĐÀO TẠO – HƯỚNG DẪN SỬ DỤNG",
+    "platform_tag": "ỨNG DỤNG DI ĐỘNG (MOBILE APP)",
+    "title": "Quản lý đơn hàng",
+    "subtitle": "Gửi đơn bán hàng và đọc đúng trạng thái sau khi gửi.",
+    "audience": "Nhân viên bán hàng",
+    "release": "Bản minh họa 1.0"
+  },
+  "toc": [
+    {
+      "index": 1,
+      "title": "Gửi đơn vượt hạn mức",
+      "desc": "Gửi đơn có tổng sau VAT trên 50.000.000 đồng để chuyển sang Chờ duyệt."
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "title": "Gửi đơn vượt hạn mức",
+      "show_divider": true,
+      "steps_slides": [
+        {
+          "title": "Gửi đơn vượt hạn mức",
+          "breadcrumb": "Đơn bán hàng › Đơn nháp",
+          "mockup_path": "order.png",
+          "summary_title": "MỤC ĐÍCH & Ý NGHĨA",
+          "summary_text": "Gửi đơn có tổng sau VAT trên 50.000.000 đồng để chuyển sang Chờ duyệt.",
+          "steps": [
+            [
+              "Chọn Mở đơn nháp",
+              "Ứng dụng mở đơn DH-001 và đưa con trỏ vào ô tổng tiền."
+            ],
+            [
+              "Nhập 50.000.001 đồng",
+              "Ô Tổng sau VAT nhận giá trị 50000001."
+            ],
+            [
+              "Chọn Gửi đơn",
+              "Màn hình hiển thị DH-001 ở trạng thái Chờ duyệt."
+            ],
+            [
+              "Đọc mã và trạng thái",
+              "Dòng kết quả hiển thị DH-001 · Chờ duyệt."
+            ]
+          ],
+          "tip": "Đơn đúng 50.000.000 đồng chuyển sang Đã tiếp nhận."
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "style": "emblem",
+    "title": "Trân trọng cảm ơn!",
+    "unit": "NHÓM ĐÀO TẠO NỘI BỘ",
+    "subtitle": "Quản lý đơn hàng · Tài liệu minh họa"
+  },
+  "overview": {
+    "title": "Gửi đơn bán hàng",
+    "subtitle": "Tình huống minh họa với đơn DH-001",
+    "cards": [
+      {
+        "title": "Ai thực hiện?",
+        "bullets": [
+          [
+            "Nhân viên bán hàng",
+            " mở đơn nháp và kiểm tra tổng sau VAT."
+          ]
+        ]
+      },
+      {
+        "title": "Kết quả cần đọc",
+        "bullets": [
+          [
+            "Đúng hạn mức",
+            " hệ thống ghi Đã tiếp nhận."
+          ],
+          [
+            "Vượt hạn mức",
+            " đơn chuyển sang Chờ duyệt."
+          ]
+        ]
+      }
+    ]
+  }
+}
