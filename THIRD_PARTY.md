@@ -10,7 +10,7 @@ Bốn gói Office/PDF cũ đi kèm điều khoản riêng của Anthropic về s
 
 ## Nhóm kịch bản, slide và video
 
-Năm skill trong [nhóm đào tạo](.agents/skills/usecase-planner/references/huong-dan-dao-tao.md) đến từ bộ VCideo do chủ repo cung cấp. Bản nguồn của `mobile-app-slides-generator` ghi tác giả Duy Xuan Nguyen. Bản ghép giữ thông tin này trong frontmatter, thay dữ liệu dự án bằng ví dụ giả lập và điều chỉnh các bước bàn giao giữa skill. Gói VCideo được cung cấp không kèm giấy phép phân phối riêng. Trước khi phát hành công khai, chủ repo cần xác nhận quyền chia sẻ mã và hướng dẫn của nhóm này. Giấy phép Apache đi kèm áp dụng cho phần PlantUML đã nêu trên.
+Năm skill trong [nhóm đào tạo](<01. Requirements & Analysis/usecase-planner/references/training-guide.md>) đến từ bộ VCideo do chủ repo cung cấp. Bản nguồn của `mobile-app-slides-generator` ghi tác giả Duy Xuan Nguyen. Bản ghép giữ thông tin này trong frontmatter, thay dữ liệu dự án bằng ví dụ giả lập và điều chỉnh các bước bàn giao giữa skill. Gói VCideo được cung cấp không kèm giấy phép phân phối riêng. Trước khi phát hành công khai, chủ repo cần xác nhận quyền chia sẻ mã và hướng dẫn của nhóm này. Giấy phép Apache đi kèm áp dụng cho phần PlantUML đã nêu trên.
 
 Slide minh họa quản lý đơn hàng và ảnh ứng dụng đi kèm được tạo từ ví dụ trong repo. Tài liệu, logo, video và ảnh màn hình của dự án thực tế thuộc nguồn riêng.
 

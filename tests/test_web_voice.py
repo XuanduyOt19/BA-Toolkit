@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / ".agents/skills/web-tutorial-video/scripts/prepare_audio.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "04. Training & User Guides/web-tutorial-video/scripts/prepare_audio.py"
 
 
 class VoiceCacheTests(unittest.TestCase):

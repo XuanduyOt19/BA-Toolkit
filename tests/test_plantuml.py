@@ -7,8 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR = ROOT / ".agents/skills/plantuml-validator/scripts/puml_validator_master.py"
-ACTIVITY = ROOT / ".agents/skills/ba-epic-studio/shared/templates/activity-diagram.j2"
+VALIDATOR = ROOT / "02. Validation & UAT/plantuml-validator/scripts/puml_validator_master.py"
+ACTIVITY = ROOT / "01. Requirements & Analysis/ba-epic-studio/shared/templates/activity-diagram.j2"
 
 
 class EpicValidationTests(unittest.TestCase):
