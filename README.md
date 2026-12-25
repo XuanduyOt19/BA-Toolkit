@@ -20,6 +20,10 @@ Tài khoản đang có **1.000.000 đồng**. BA cần chốt điều gì xảy 
 | **1.000.000 đồng** | **Đã tiếp nhận** |
 | 1.000.001 đồng | Từ chối, lý do *Không đủ số dư* |
 
+<p align="center">
+  <img src="examples/chuyen-tien/man-hinh-app.png" width="840" alt="Ba màn hình app chuyển tiền: nhập 1.000.000 đồng, kết quả Đã tiếp nhận khi chuyển đúng số dư, kết quả Không đủ số dư khi chuyển thêm một đồng">
+</p>
+
 Từ [yêu cầu này](examples/chuyen-tien/yeu-cau.md), bộ công cụ tạo ra:
 
 | Đầu ra | Skill | Xem kết quả |

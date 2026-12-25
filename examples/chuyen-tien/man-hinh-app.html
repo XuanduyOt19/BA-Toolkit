@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Màn hình chuyển tiền, dữ liệu giả lập</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=block">
+<style>
+  :root {
+    --lake: #0d4a57; --jade: #17826b; --polymer: #d3e6e1; --paper: #f7fbfa;
+    --lotus: #b8325c; --petal: #fbe9ef; --ink: #11303a; --mist: #5b7780; --line: #d5e3e1;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 1040px; overflow: hidden; background: var(--polymer); color: var(--ink);
+         font: 400 16px/1.45 "Be Vietnam Pro", "Segoe UI", sans-serif; position: relative; }
+  .weave { position: absolute; inset: 0; }
+  .stage { position: relative; display: flex; justify-content: center; gap: 92px; padding-top: 60px; }
+  figure { width: 392px; }
+  figcaption { margin-top: 26px; text-align: center; font-size: 22px; line-height: 1.35; font-weight: 500; }
+  figcaption b { display: block; font-weight: 700; }
+  .ok b { color: var(--jade); } .no b { color: var(--lotus); }
+
+  .phone { height: 848px; padding: 11px; border-radius: 58px; background: #0a2730;
+           box-shadow: 0 0 0 2px #47717c inset, 0 40px 60px -24px rgba(13, 74, 87, .5); }
+  .screen { position: relative; height: 100%; border-radius: 47px; overflow: hidden; background: var(--paper);
+            display: flex; flex-direction: column; }
+  .status { height: 50px; padding: 15px 30px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; }
+  .status svg { height: 13px; margin-top: 4px; }
+  .island { position: absolute; top: 12px; left: 50%; width: 104px; height: 28px; margin-left: -52px; border-radius: 14px; background: #0a2730; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 10px 22px 14px; font-size: 20px; font-weight: 600; }
+  .bar svg { width: 22px; }
+
+  .account { position: relative; margin: 0 18px; height: 132px; padding: 18px 20px; border-radius: 20px; overflow: hidden;
+             background: var(--lake); color: #fff; }
+  .account svg { position: absolute; right: -124px; top: -54px; width: 240px; height: 240px; }
+  .account span { position: relative; display: block; font-size: 14px; color: #bfdcd9; }
+  .account strong { position: relative; display: block; margin-top: 22px; font-size: 27px; line-height: 1.2; font-weight: 700; }
+  .to { display: flex; align-items: center; gap: 13px; padding: 16px 22px; }
+  .to i { width: 42px; height: 42px; border-radius: 50%; background: var(--polymer); color: var(--lake); display: grid;
+          place-items: center; font: 600 15px "Be Vietnam Pro"; }
+  .to b { display: block; font-weight: 600; } .to small { font-size: 14px; color: var(--mist); }
+  .amount { padding: 6px 22px 14px; text-align: center; }
+  .amount strong { font-size: 42px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  .amount strong::after { content: ""; display: inline-block; width: 3px; height: 36px; margin-left: 5px; background: var(--jade); vertical-align: -4px; }
+  .amount small { display: block; font-size: 14px; color: var(--mist); }
+  .button { display: block; margin: 0 18px; height: 54px; border-radius: 27px; background: var(--jade); color: #fff;
+            text-align: center; font-size: 17px; font-weight: 600; line-height: 54px; }
+  .plain { background: none; color: var(--lake); }
+  .keys { flex: 1; margin-top: 14px; padding: 8px 14px 26px; background: #e6f0ee; display: grid; grid-template-columns: repeat(3, 1fr);
+          font-size: 24px; font-weight: 500; place-items: center; }
+  .keys svg { width: 28px; }
+
+  .seal { height: 262px; display: grid; place-items: center; position: relative; }
+  .seal > svg { width: 244px; height: 244px; }
+  .verdict { padding: 0 26px; text-align: center; }
+  .verdict h2 { font-size: 28px; line-height: 1.25; font-weight: 700; }
+  .verdict p { margin-top: 6px; font-size: 15px; color: var(--mist); }
+  dl { margin: 22px 26px 0; border-top: 1px solid var(--line); }
+  dl div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  dt { color: var(--mist); } dd { font-weight: 600; }
+  .short { margin: 0 -12px; padding: 12px !important; border: 0 !important; border-radius: 0 0 14px 14px; background: var(--petal); color: var(--lotus); }
+  .short dt { color: inherit; } .short dd { font-weight: 700; }
+  .actions { margin-top: auto; padding-bottom: 26px; }
+  .no .button:not(.plain) { background: var(--lotus); }
+  .home { position: absolute; bottom: 9px; left: 50%; width: 128px; height: 5px; margin-left: -64px; border-radius: 3px; background: var(--ink); }
+</style>
+</head>
+<body>
+<svg class="weave" id="weave" viewBox="0 0 1600 1040" fill="none"></svg>
+<main class="stage">
+  <figure>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:05</span></div><div class="island"></div>
+      <div class="bar"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-7 7 7 7"/></svg>Chuyển tiền</div>
+      <div class="account"><svg data-rosette="#7fc4b8" data-rings="3" viewBox="-120 -120 240 240"></svg>
+        <span>Tài khoản thanh toán *6789</span><strong>1.000.000 đ</strong><span>Số dư khả dụng</span></div>
+      <div class="to"><i>LA</i><div><b>Lê An</b><small>Tài khoản nội bộ *2468</small></div></div>
+      <div class="amount"><strong>1.000.000</strong><small>Một triệu đồng</small></div>
+      <div class="button">Chuyển tiền</div>
+      <div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>000</span><span>0</span>
+        <svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h15a2 2 0 012 2v12a2 2 0 01-2 2H9l-7-8zM13 8l6 6M19 8l-6 6"/></svg></div>
+      <div class="home"></div>
+    </div></div>
+    <figcaption>Số dư 1.000.000 đồng<br>Khách hàng nhập số tiền</figcaption>
+  </figure>
+
+  <figure class="ok">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:05</span></div><div class="island"></div>
+      <div class="seal"><svg data-rosette="#17826b" data-rings="5" data-mark="ok" viewBox="-120 -120 240 240"></svg></div>
+      <div class="verdict"><h2>Đã tiếp nhận</h2><p>Yêu cầu đã qua bước kiểm tra số dư.</p></div>
+      <dl>
+        <div><dt>Số tiền chuyển</dt><dd>1.000.000 đ</dd></div>
+        <div><dt>Từ tài khoản</dt><dd>*6789</dd></div>
+        <div><dt>Người nhận</dt><dd>Lê An, *2468</dd></div>
+        <div><dt>Mã yêu cầu</dt><dd>YC000128</dd></div>
+      </dl>
+      <div class="actions"><div class="button">Theo dõi yêu cầu</div><div class="button plain">Về trang chủ</div></div>
+      <div class="home"></div>
+    </div></div>
+    <figcaption>Chuyển đúng 1.000.000 đồng<b>Đã tiếp nhận</b></figcaption>
+  </figure>
+
+  <figure class="no">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:06</span></div><div class="island"></div>
+      <div class="seal"><svg data-rosette="#b8325c" data-rings="5" data-mark="no" viewBox="-120 -120 240 240"></svg></div>
+      <div class="verdict"><h2>Không đủ số dư</h2><p>Yêu cầu chuyển tiền bị từ chối.</p></div>
+      <dl>
+        <div><dt>Số tiền chuyển</dt><dd>1.000.001 đ</dd></div>
+        <div><dt>Số dư khả dụng</dt><dd>1.000.000 đ</dd></div>
+        <div class="short"><dt>Còn thiếu</dt><dd>1 đ</dd></div>
+      </dl>
+      <div class="actions"><div class="button">Sửa số tiền</div><div class="button plain">Chọn tài khoản khác</div></div>
+      <div class="home"></div>
+    </div></div>
+    <figcaption>Chuyển thêm một đồng<b>Từ chối</b></figcaption>
+  </figure>
+</main>
+<script>
+  // Hoa văn guilloche như trên tờ tiền. Con dấu từ chối hở một đoạn, ứng với một đồng còn thiếu.
+  const path = (from, to, radius) => {
+    let d = "";
+    for (let i = 0; i <= 720; i++) {
+      const t = from + (to - from) * i / 720, r = radius(t);
+      d += (i ? "L" : "M") + (r * Math.cos(t)).toFixed(2) + " " + (r * Math.sin(t)).toFixed(2);
+    }
+    return d;
+  };
+  for (const svg of document.querySelectorAll("[data-rosette]")) {
+    const colour = svg.dataset.rosette, mark = svg.dataset.mark, rings = +svg.dataset.rings;
+    const gap = mark === "no" ? .26 : 0, start = -Math.PI / 4 + gap, end = start + Math.PI * 2 - gap * 2;
+    let out = "";
+    for (let ring = 0; ring < rings; ring++)
+      for (let k = 0; k < 6; k++)
+        out += `<path d="${path(start, end, t => 66 + ring * 10 + (9 + ring) * Math.sin(12 * t + k * Math.PI / 3 + ring * .5))}" stroke="${colour}" stroke-width=".8" opacity="${(.85 - ring * .13).toFixed(2)}" fill="none"/>`;
+    if (mark) {
+      out += `<circle r="47" fill="${colour}"/>`;
+      out += mark === "ok" ? `<path d="M-20 1L-6 15L21 -14" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                           : `<path d="M0 -21V5M0 20V20.1" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+    }
+    svg.innerHTML = out;
+  }
+  let waves = "";
+  for (let k = 0; k < 26; k++) {
+    let d = "";
+    for (let x = -10; x <= 1610; x += 8) {
+      const y = 470 + Math.sin(x / 210 + k * .12) * (120 + k * 7) + Math.sin(x / 93 - k * .2) * 40 + (k - 13) * 7;
+      d += (x < 0 ? "M" : "L") + x + " " + y.toFixed(1);
+    }
+    waves += `<path d="${d}" stroke="#0d4a57" stroke-width="1" opacity=".13"/>`;
+  }
+  document.getElementById("weave").innerHTML = waves;
+  const icons = `<svg viewBox="0 0 54 13" fill="currentColor"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="25.7" y=".7" width="24" height="11.6" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="28" y="3" width="17" height="7" rx="1.6"/><rect x="51" y="4.5" width="2" height="4" rx="1"/></svg>`;
+  for (const row of document.querySelectorAll(".status")) row.insertAdjacentHTML("beforeend", icons);
+</script>
+</body>
+</html>
