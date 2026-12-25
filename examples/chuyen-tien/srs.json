@@ -1,0 +1,78 @@
+{
+  "title": "SRS · Kiểm tra số dư khi chuyển tiền",
+  "revision": "v1 · ví dụ giả lập",
+  "scope": "Từ lúc khách hàng gửi yêu cầu chuyển tiền nội bộ đến khi nhận kết quả kiểm tra số dư.",
+  "out_of_scope": "Ghi nợ, ghi có và phí chuyển tiền.",
+  "actors": [
+    {
+      "name": "Khách hàng",
+      "role": "Gửi yêu cầu chuyển tiền và xem kết quả."
+    }
+  ],
+  "references": [
+    {
+      "id": "UC-TRF-01",
+      "text": "Kiểm tra số dư khi chuyển tiền nội bộ.",
+      "source": "yeu-cau.md, đoạn mở đầu."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-TRF-01",
+      "kind": "Yêu cầu chức năng",
+      "text": "Khi khách hàng gửi yêu cầu chuyển tiền, hệ thống so số dư khả dụng của tài khoản nguồn với số tiền chuyển rồi trả kết quả cho khách hàng.",
+      "source": "yeu-cau.md, đoạn mở đầu.",
+      "links": [
+        "UC-TRF-01",
+        "BR-01",
+        "BR-02",
+        "AC-TRF-01-01",
+        "AC-TRF-01-02"
+      ]
+    },
+    {
+      "id": "BR-01",
+      "kind": "Quy tắc nghiệp vụ",
+      "text": "Số dư khả dụng lớn hơn hoặc bằng số tiền chuyển thì yêu cầu ở trạng thái Đã tiếp nhận.",
+      "source": "yeu-cau.md, điều kiện thứ nhất.",
+      "links": [
+        "UC-TRF-01",
+        "AC-TRF-01-01"
+      ]
+    },
+    {
+      "id": "BR-02",
+      "kind": "Quy tắc nghiệp vụ",
+      "text": "Số dư khả dụng nhỏ hơn số tiền chuyển thì yêu cầu ở trạng thái Từ chối, kèm lý do Không đủ số dư.",
+      "source": "yeu-cau.md, điều kiện thứ hai.",
+      "links": [
+        "UC-TRF-01",
+        "AC-TRF-01-02"
+      ]
+    },
+    {
+      "id": "AC-TRF-01-01",
+      "kind": "Tiêu chí chấp nhận",
+      "text": "Với số dư 1.000.000 đồng, khách hàng chuyển 999.999 hoặc 1.000.000 đồng và thấy kết quả Đã tiếp nhận.",
+      "source": "yeu-cau.md, điều kiện thứ nhất.",
+      "links": [
+        "UC-TRF-01"
+      ]
+    },
+    {
+      "id": "AC-TRF-01-02",
+      "kind": "Tiêu chí chấp nhận",
+      "text": "Với số dư 1.000.000 đồng, khách hàng chuyển 1.000.001 đồng và thấy kết quả Từ chối, lý do Không đủ số dư.",
+      "source": "yeu-cau.md, điều kiện thứ hai.",
+      "links": [
+        "UC-TRF-01"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Nếu sau này có thu phí, số dư phải đủ cho số tiền chuyển hay cho cả số tiền chuyển và phí?",
+      "owner": "Chủ sản phẩm chuyển tiền"
+    }
+  ]
+}

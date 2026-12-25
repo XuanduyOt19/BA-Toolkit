@@ -1,0 +1,108 @@
+{
+  "title": "Kiểm tra số dư khi chuyển tiền",
+  "revision": "v1 · ví dụ giả lập",
+  "sources": [
+    {
+      "id": "UC-TRF-01",
+      "text": "Kiểm tra số dư khi chuyển tiền nội bộ.",
+      "source": "yeu-cau.md, đoạn mở đầu."
+    },
+    {
+      "id": "FR-TRF-01",
+      "text": "Khi khách hàng gửi yêu cầu chuyển tiền, hệ thống so số dư khả dụng của tài khoản nguồn với số tiền chuyển rồi trả kết quả cho khách hàng.",
+      "source": "yeu-cau.md, đoạn mở đầu."
+    },
+    {
+      "id": "BR-01",
+      "text": "Số dư khả dụng lớn hơn hoặc bằng số tiền chuyển thì yêu cầu ở trạng thái Đã tiếp nhận.",
+      "source": "yeu-cau.md, điều kiện thứ nhất."
+    },
+    {
+      "id": "BR-02",
+      "text": "Số dư khả dụng nhỏ hơn số tiền chuyển thì yêu cầu ở trạng thái Từ chối, kèm lý do Không đủ số dư.",
+      "source": "yeu-cau.md, điều kiện thứ hai."
+    },
+    {
+      "id": "AC-TRF-01-01",
+      "text": "Với số dư 1.000.000 đồng, khách hàng chuyển 999.999 hoặc 1.000.000 đồng và thấy kết quả Đã tiếp nhận.",
+      "source": "yeu-cau.md, điều kiện thứ nhất."
+    },
+    {
+      "id": "AC-TRF-01-02",
+      "text": "Với số dư 1.000.000 đồng, khách hàng chuyển 1.000.001 đồng và thấy kết quả Từ chối, lý do Không đủ số dư.",
+      "source": "yeu-cau.md, điều kiện thứ hai."
+    }
+  ],
+  "cases": [
+    {
+      "id": "UAT-TRF-001",
+      "title": "Chuyển ít hơn số dư một đồng",
+      "refs": [
+        "UC-TRF-01",
+        "FR-TRF-01",
+        "BR-01",
+        "AC-TRF-01-01"
+      ],
+      "role": "Khách hàng",
+      "preconditions": "Tài khoản nguồn và tài khoản đích là hai tài khoản nội bộ đang hoạt động. Số dư khả dụng của tài khoản nguồn là 1.000.000 đồng.",
+      "data": "Số tiền chuyển 999.999 đồng.",
+      "steps": [
+        "Chọn tài khoản nguồn và tài khoản đích.",
+        "Nhập số tiền 999.999 đồng.",
+        "Gửi yêu cầu và đọc kết quả."
+      ],
+      "expected": "Hiển thị kết quả Đã tiếp nhận.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UAT-TRF-002",
+      "title": "Chuyển đúng bằng số dư",
+      "refs": [
+        "UC-TRF-01",
+        "FR-TRF-01",
+        "BR-01",
+        "AC-TRF-01-01"
+      ],
+      "role": "Khách hàng",
+      "preconditions": "Tài khoản nguồn và tài khoản đích là hai tài khoản nội bộ đang hoạt động. Số dư khả dụng của tài khoản nguồn là 1.000.000 đồng.",
+      "data": "Số tiền chuyển 1.000.000 đồng.",
+      "steps": [
+        "Chọn tài khoản nguồn và tài khoản đích.",
+        "Nhập số tiền 1.000.000 đồng.",
+        "Gửi yêu cầu và đọc kết quả."
+      ],
+      "expected": "Hiển thị kết quả Đã tiếp nhận.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UAT-TRF-003",
+      "title": "Chuyển nhiều hơn số dư một đồng",
+      "refs": [
+        "UC-TRF-01",
+        "FR-TRF-01",
+        "BR-02",
+        "AC-TRF-01-02"
+      ],
+      "role": "Khách hàng",
+      "preconditions": "Tài khoản nguồn và tài khoản đích là hai tài khoản nội bộ đang hoạt động. Số dư khả dụng của tài khoản nguồn là 1.000.000 đồng.",
+      "data": "Số tiền chuyển 1.000.001 đồng.",
+      "steps": [
+        "Chọn tài khoản nguồn và tài khoản đích.",
+        "Nhập số tiền 1.000.001 đồng.",
+        "Gửi yêu cầu và đọc kết quả."
+      ],
+      "expected": "Hiển thị kết quả Từ chối, lý do Không đủ số dư.",
+      "priority": "P1",
+      "status": "NOT_RUN"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Nếu sau này có thu phí, số dư phải đủ cho số tiền chuyển hay cho cả số tiền chuyển và phí?",
+      "owner": "Chủ sản phẩm chuyển tiền",
+      "impact": "Cần chốt trước khi viết ca có phí. Ba ca hiện tại không tính phí."
+    }
+  ]
+}

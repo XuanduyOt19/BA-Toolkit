@@ -1,5 +1,5 @@
 ---
-name: docx
+name: ba-docx
 description: Soạn, chỉnh sửa và rà tài liệu Word của BA, gồm đặc tả, biên bản họp, nhận xét theo đoạn và biên bản UAT.
 ---
 

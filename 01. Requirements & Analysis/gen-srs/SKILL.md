@@ -14,7 +14,7 @@ Chốt phạm vi, phiên bản và người đọc. Khi sửa SRS đã ban hành
 
 ## Xuất bản
 
-Có thể soạn trực tiếp vào mẫu dự án theo [skill Word](<../../03. Documentation/docx/SKILL.md>). Để tạo bản mới từ dữ liệu có cấu trúc, làm theo [ví dụ duyệt đơn](examples/order-approval.json). `requirements` chứa yêu cầu chức năng, quy tắc và tiêu chí chấp nhận. `links` trỏ tới mã trong tài liệu hoặc trong `references`. Ghi yêu cầu dữ liệu, giao diện hay phi chức năng vào cùng danh mục khi có nguồn. `open_questions` giữ câu hỏi và người cần trả lời.
+Có thể soạn trực tiếp vào mẫu dự án theo [skill Word](<../../03. Documentation/ba-docx/SKILL.md>). Để tạo bản mới từ dữ liệu có cấu trúc, làm theo [ví dụ duyệt đơn](examples/order-approval.json). `requirements` chứa yêu cầu chức năng, quy tắc và tiêu chí chấp nhận. `links` trỏ tới mã trong tài liệu hoặc trong `references`. Ghi yêu cầu dữ liệu, giao diện hay phi chức năng vào cùng danh mục khi có nguồn. `open_questions` giữ câu hỏi và người cần trả lời.
 
 Chạy từ thư mục gốc của repo. Đuôi tệp đầu ra quyết định định dạng.
 

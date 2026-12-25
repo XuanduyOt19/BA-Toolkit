@@ -1,7 +1,7 @@
 ---
 name: ba-quality-reviewer-agent
 description: Rà đặc tả BA, đối chiếu nguồn, ghi phát hiện có bằng chứng và nêu quyết định cần chủ nghiệp vụ chốt.
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, Bash, PowerShell, Glob, Grep
 ---
 
 # Rà đặc tả

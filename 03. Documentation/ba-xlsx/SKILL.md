@@ -1,5 +1,5 @@
 ---
-name: xlsx
+name: ba-xlsx
 description: Lập và cập nhật workbook Excel cho BA, gồm ma trận yêu cầu, độ phủ UAT, công thức tổng hợp và nhập kết quả theo mã ca.
 ---
 

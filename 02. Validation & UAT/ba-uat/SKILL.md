@@ -23,4 +23,4 @@ python "02. Validation & UAT/ba-uat/scripts/uat.py" xlsx "02. Validation & UAT/b
 python "02. Validation & UAT/ba-uat/scripts/uat.py" import-results "02. Validation & UAT/ba-uat/examples/order-approval.json" uat/ORD/dot-1/ca-kiem-thu.xlsx uat/ORD/dot-1/ket-qua.json
 ```
 
-Trong Excel, BA điền các cột thực hiện ở trang **Ca UAT**. Lệnh nhập ghép theo mã ca, kiểm tra phiên bản và nội dung đã phát hành trước khi tạo JSON kết quả. Tệp kết quả dùng được với [báo cáo Word](<../../03. Documentation/docx/SKILL.md>) và [slide tổng hợp](<../../03. Documentation/pptx/SKILL.md>).
+Trong Excel, BA điền các cột thực hiện ở trang **Ca UAT**. Lệnh nhập ghép theo mã ca, kiểm tra phiên bản và nội dung đã phát hành trước khi tạo JSON kết quả. Tệp kết quả dùng được với [báo cáo Word](<../../03. Documentation/ba-docx/SKILL.md>) và [slide tổng hợp](<../../03. Documentation/ba-pptx/SKILL.md>).

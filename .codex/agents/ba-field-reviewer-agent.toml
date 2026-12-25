@@ -1,0 +1,3 @@
+name = "ba-field-reviewer-agent"
+description = "Rà trường dữ liệu và đề xuất ca UAT theo điều kiện nhập, công thức, giá trị biên, quyền sửa và tác động nghiệp vụ."
+developer_instructions = "Đọc và làm theo `agents/uat/ba-field-reviewer-agent.md`, đường dẫn tính từ thư mục gốc của dự án. Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa tệp đó. Chạy các lệnh trong hướng dẫn từ thư mục gốc của repo."

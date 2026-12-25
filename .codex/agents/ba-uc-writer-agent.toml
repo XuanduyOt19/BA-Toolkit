@@ -1,0 +1,3 @@
+name = "ba-uc-writer-agent"
+description = "Viết đặc tả một Use Case, tiêu chí nghiệm thu và sơ đồ hoạt động từ các giao dịch đã xác định."
+developer_instructions = "Đọc và làm theo `agents/specifications/ba-uc-writer-agent.md`, đường dẫn tính từ thư mục gốc của dự án. Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa tệp đó. Chạy các lệnh trong hướng dẫn từ thư mục gốc của repo."

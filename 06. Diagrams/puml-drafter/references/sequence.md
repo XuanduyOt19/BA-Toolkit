@@ -29,5 +29,3 @@ Liệt kê bên tham gia, xếp sự kiện gửi và nhận, đặt đường s
 Kiểm tra hai đầu từng thông điệp trừ khi cố ý mô tả đầu gửi/nhận chưa biết. Không đồng nhất tạo bản ghi với tạo đối tượng, đóng màn hình với hủy đối tượng hay mũi tên xiên với một SLA.
 
 [Ví dụ kiểm tra số dư](../examples/transfer-sequence.puml) · [OMG UML 2.5, §17.3–17.7](https://www.omg.org/spec/UML/2.5/PDF) · [Cú pháp Sequence](https://plantuml.com/sequence-diagram)
-
-Tham khảo thêm tài liệu BA cung cấp *4. Sequence Diagram.pdf*, tr. 4–6 về mức chi tiết và đường sống, tr. 7–10 về thông điệp, tr. 11–14 về trình tự vẽ và bài tập. Quy tắc ký hiệu theo OMG.

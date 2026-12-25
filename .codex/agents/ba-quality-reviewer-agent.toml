@@ -1,0 +1,3 @@
+name = "ba-quality-reviewer-agent"
+description = "Rà đặc tả BA, đối chiếu nguồn, ghi phát hiện có bằng chứng và nêu quyết định cần chủ nghiệp vụ chốt."
+developer_instructions = "Đọc và làm theo `agents/specifications/ba-quality-reviewer-agent.md`, đường dẫn tính từ thư mục gốc của dự án. Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa tệp đó. Chạy các lệnh trong hướng dẫn từ thư mục gốc của repo."

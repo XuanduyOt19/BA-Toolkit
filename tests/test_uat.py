@@ -129,7 +129,7 @@ class UATHandoffTests(unittest.TestCase):
         values = self.folder / "chart.json"
         values.write_text('{"categories":["Dot 1","Dot 2"],"series":[{"name":"So don","values":[8,13]}]}', encoding="utf-8")
         run = subprocess.run(
-            [sys.executable, "-B", str(ROOT / "03. Documentation/pptx/scripts/chart.py"), "update", str(base),
+            [sys.executable, "-B", str(ROOT / "03. Documentation/ba-pptx/scripts/chart.py"), "update", str(base),
              "--slide", "1", "--shape-id", str(shape.shape_id), "--data", str(values), "--output", str(out)],
             capture_output=True, text=True, encoding="utf-8",
         )

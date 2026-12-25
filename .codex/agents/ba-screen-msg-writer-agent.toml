@@ -1,0 +1,3 @@
+name = "ba-screen-msg-writer-agent"
+description = "Viết đặc tả trường, hành động, trạng thái giao diện và danh mục thông báo có thể truy về giao dịch."
+developer_instructions = "Đọc và làm theo `agents/specifications/ba-screen-msg-writer-agent.md`, đường dẫn tính từ thư mục gốc của dự án. Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa tệp đó. Chạy các lệnh trong hướng dẫn từ thư mục gốc của repo."

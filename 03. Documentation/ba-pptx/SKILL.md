@@ -1,5 +1,5 @@
 ---
-name: pptx
+name: ba-pptx
 description: Tạo hoặc cập nhật PowerPoint cho workshop, họp chốt phương án và bàn giao UAT. Dùng khi cần slide có thể chỉnh sửa, biểu đồ gốc hoặc ghi chú người trình bày.
 ---
 
@@ -16,8 +16,8 @@ Chốt người nghe, quyết định cần đưa ra và mẫu trình bày đang
 Với biểu đồ cột, thanh, đường hoặc tròn có workbook nhúng, liệt kê biểu đồ rồi chọn đúng số slide và shape-id. Ví dụ dưới đây giả sử kết quả liệt kê là slide 2, shape-id 5.
 
 ```sh
-python "03. Documentation/pptx/scripts/chart.py" list hop-nghiep-vu.pptx
-python "03. Documentation/pptx/scripts/chart.py" update hop-nghiep-vu.pptx --slide 2 --shape-id 5 --data so-lieu.json --output hop-nghiep-vu-moi.pptx
+python "03. Documentation/ba-pptx/scripts/chart.py" list hop-nghiep-vu.pptx
+python "03. Documentation/ba-pptx/scripts/chart.py" update hop-nghiep-vu.pptx --slide 2 --shape-id 5 --data so-lieu.json --output hop-nghiep-vu-moi.pptx
 ```
 
 Tệp dữ liệu nhận dạng `{"categories":["Tháng 1","Tháng 2"],"series":[{"name":"Đơn chờ duyệt","values":[12,9]}]}`. Công cụ cập nhật cả dữ liệu biểu đồ và workbook nhúng trong bản xuất. Giữ thứ tự các chuỗi số liệu để màu và chú giải tiếp tục khớp với mẫu. [API biểu đồ python-pptx](https://python-pptx.readthedocs.io/en/latest/api/chart.html)

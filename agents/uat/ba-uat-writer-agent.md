@@ -1,7 +1,7 @@
 ---
 name: ba-uat-writer-agent
 description: Soạn test case UAT độc lập từ đặc tả đã có, giữ mã nguồn, dữ liệu và kỳ vọng để BA có thể trực tiếp nghiệm thu.
-tools: Read, Write, Edit, Glob, Grep, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
 ---
 
 # Soạn ca nghiệm thu

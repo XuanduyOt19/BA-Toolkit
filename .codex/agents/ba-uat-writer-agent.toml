@@ -1,0 +1,3 @@
+name = "ba-uat-writer-agent"
+description = "Soạn test case UAT độc lập từ đặc tả đã có, giữ mã nguồn, dữ liệu và kỳ vọng để BA có thể trực tiếp nghiệm thu."
+developer_instructions = "Đọc và làm theo `agents/uat/ba-uat-writer-agent.md`, đường dẫn tính từ thư mục gốc của dự án. Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa tệp đó. Chạy các lệnh trong hướng dẫn từ thư mục gốc của repo."

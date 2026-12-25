@@ -19,6 +19,7 @@ storageState*.json
 playwright/.auth/
 .DS_Store
 Thumbs.db
+/4. Sequence Diagram.pdf
 *.webm
 *.mp4
 *.mov

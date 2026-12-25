@@ -1,12 +1,14 @@
 # Kết nối Figma cho đợt review
 
-Bộ công cụ có [cấu hình MCP cấp dự án](../../../.mcp.json) cho client đọc `.mcp.json` như Claude Code. Mở repo bằng client và đăng nhập OAuth bằng tài khoản có quyền đọc file. Với Codex CLI, thêm server riêng như dưới đây rồi làm theo hướng dẫn đăng nhập của client.
+Repo có sẵn cấu hình máy chủ `figma` cấp dự án cho từng công cụ. Mở dự án, chấp thuận hoặc tin cậy cấu hình khi công cụ hỏi, rồi đăng nhập OAuth bằng tài khoản có quyền đọc file.
 
-```sh
-codex mcp add figma --url https://mcp.figma.com/mcp
-```
+| Công cụ | Tệp cấu hình |
+|---|---|
+| Claude Code | `.mcp.json` |
+| Codex | `.codex/config.toml` |
+| Antigravity | `.agents/mcp_config.json` |
 
-Trong Codex app có thể chọn plugin Figma và đăng nhập. Dùng một cấu hình Figma phù hợp với client đang chạy. Thông tin đăng nhập được quản lý bởi client. [Hướng dẫn kết nối từ Figma](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
+Nếu đã kết nối Figma qua plugin hoặc cấu hình cá nhân, chỉ giữ một kết nối để tránh trùng công cụ. Thông tin đăng nhập do công cụ quản lý, không lưu trong repo. [Hướng dẫn kết nối từ Figma](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
 
 ## Từ đường dẫn đến bằng chứng
 

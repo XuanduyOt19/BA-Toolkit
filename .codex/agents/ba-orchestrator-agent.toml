@@ -1,0 +1,3 @@
+name = "ba-orchestrator-agent"
+description = "Nhận yêu cầu của BA, chọn đầu ra, phân công viết đặc tả và tổng hợp các quyết định còn mở."
+developer_instructions = "Đọc và làm theo `agents/specifications/ba-orchestrator-agent.md`, đường dẫn tính từ thư mục gốc của dự án. Các đường dẫn tương đối trong hướng dẫn tính từ thư mục chứa tệp đó. Chạy các lệnh trong hướng dẫn từ thư mục gốc của repo."

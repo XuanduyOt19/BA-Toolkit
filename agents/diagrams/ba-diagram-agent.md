@@ -1,7 +1,7 @@
 ---
 name: ba-diagram-agent
 description: Vẽ hoặc dựng lại sơ đồ cho BA từ đường dẫn tài liệu, cấu trúc CSDL, màn hình, ảnh sơ đồ hoặc mô tả. Dùng khi cần đối chiếu nguồn, chọn loại sơ đồ và bàn giao PlantUML, Draw.io, HTML hoặc PNG.
-tools: Read, Write, Edit, Glob, Grep, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
 ---
 
 # BA Diagram Agent
